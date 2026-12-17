@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:24.24.0-trixie-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -6,7 +6,7 @@ COPY index.html main.jsx Conversation.jsx AIChat.jsx Dictionary.jsx LessonGame.j
 COPY public ./public
 RUN npm run build
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.24.0-trixie-slim AS runtime
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3001
